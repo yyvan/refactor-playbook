@@ -6,7 +6,7 @@
 
 ## 核心立场
 
-> 先判据后动手，先合同后拆包，先门面后迁移，边界靠守卫不靠文档，快速迭代靠登记债务而非临时局部最优。
+> 先判据后动手，先合同后拆包，先门面后迁移，快速迭代靠登记债务而非临时局部最优；md 只承载意图，约束必须落到 guard / script / lint 并进 PR 必需门禁，否则只是会随上下文腐化的建议。
 
 ## 六步决策树
 
@@ -21,7 +21,7 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `SKILL.md` | Skill 主干：触发词、决策树、五条铁律、P0–P7 速查、资源索引 |
+| `SKILL.md` | Skill 主干：触发词、决策树、七条铁律、P0–P7 速查、资源索引 |
 | `references/01-philosophy.md` | 拆包哲学总纲 P0–P7 |
 | `references/02-quantitative-criteria.md` | D/S/M 与 C/J/D/S 量化判据、阈值、侦察方法 |
 | `references/03-facade-and-guard.md` | 门面三约束三手法、capability registry、三层守卫、棘轮、eslint |
@@ -29,6 +29,7 @@
 | `references/05-prerequisites-and-iteration.md` | 前置合同 F1–F6、软硬门禁、技术债登记、窄测试 |
 | `references/06-write-set-and-parallel.md` | worktree 隔离、写域矩阵、契约先行、合并拓扑序 |
 | `references/07-bulk-migration.md` | 大包掏空：编译器预言机、机械搬运、四阶段顺序、四条机械规则、依赖面棘轮、反模式 |
+| `references/08-enforcement.md` | 约束执行学：文档约束为何漂移、L0–L5 门禁强度、可执行化四问、执行器选型、反漂移纪律 |
 | `scripts/decide_split.py` | D/S/M + C/J/D/S 可复算判据计算器 |
 | `assets/refactor-ledger-template.md` | 波次台账 + 技术债登记模板 |
 

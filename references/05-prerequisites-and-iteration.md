@@ -105,6 +105,7 @@ task 与 identity/authz 常是**并行前置轨道**（提供 Principal/Grant/Ex
 - [ ] capability 规则已入表，存量已 baseline 冻结
 - [ ] baseline 数字单调下降（无增长）
 - [ ] 契约闸 + 定向测试 + build + `git diff --check` 通过
-- [ ] 软债务已登记带 ID / 归属 / 退出条件
+- [ ] 软债务已登记带 ID / 归属 / 退出条件，债务表进仓库且计数可脚本读取
 - [ ] 硬门禁零红灯（或有干净 worktree 对照证明是基线红灯）
+- [ ] 本轮新增/修改的约束已登记执行器并进 PR 必需检查（见 `08-enforcement.md`）
 - [ ] 一意图一提交，未 push

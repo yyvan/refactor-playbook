@@ -1,6 +1,6 @@
 # 03 · 门面设计与架构守卫
 
-> 来源：`capability-facade-guard-and-module-discovery.md`（2026-12-05）、`special-case-layer-cutover-implementation.md` P4/P5、`architecture-overview-facade-narrow-testing-roadmap.md`、`assets-access-facade-and-migration.md`。核心立场：**边界靠守卫不靠文档**。
+> 来源：`capability-facade-guard-and-module-discovery.md`（2026-12-05）、`special-case-layer-cutover-implementation.md` P4/P5、`architecture-overview-facade-narrow-testing-roadmap.md`、`assets-access-facade-and-migration.md`。核心立场：**边界靠守卫不靠文档**；所有守卫必须接进 **PR 必需检查（L4+）**——只在本地跑、可被跳过的检查不算约束。约束分级与反漂移纪律见 `08-enforcement.md`。代码块中的 Go / Go AST 是取证案例，换生态保留判据形状、替换实现。
 
 ## 一、门面三约束 + 三手法
 
@@ -131,11 +131,13 @@ app_internal_imports_baseline.json
 - **不进 CI 门禁**
 - 与守卫共用同一 AST 事实源，避免口径漂移
 
-## 八、前端侧守卫
+## 八、换生态不要照搬守卫实现
 
-不必把 Go 守卫机制搬过去。用 eslint 按子项目配置：
-- `no-restricted-imports`：禁止业务页面直接 import agent/canvas 内部模块
+照搬的是判据形状与门禁级别（L4+），不是某种语言的实现。以 TS/React 生态为例，用 eslint 按子项目配置：
+- `no-restricted-imports`：禁止业务页面直接 import 内部模块
 - `no-restricted-syntax`：禁止特定调用形态
+
+这些规则同样必须进 PR 必需检查；只在本机跑的 lint 属于 L2 盘点，不算约束。
 
 ## 九、新模块机会的脚本化发现（信号 → 候选 → 人工裁决）
 

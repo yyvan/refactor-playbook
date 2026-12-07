@@ -55,10 +55,12 @@
 
 | 层次 | 内容 | 何时跑 |
 | --- | --- | --- |
-| build | `go build -p 1 ./...`（本项目 -p 1 避免 errno=1455） | 每个 worktree 合回前 |
+| build | 目标语言的 build（Go 案例：`go build -p 1 ./...`，-p 1 规避 errno=1455） | 每个 worktree 合回前 |
 | 窄检查 | 定向测试 + 契约闸 + 工具合同漂移检查 | 每波收口 |
 | diff 检查 | `git diff --check` 干净 | 每次提交前 |
 | 全量测试 | full suite | 发布门禁，非每波 |
+
+**门禁级别要求**：承担边界约束的检查必须进 PR 必需检查（L4+）；只在本机跑的属于 L2 盘点，不算约束。分级与执行器选型见 `08-enforcement.md`。
 
 并行批次收口时的验收标准：
 - 各 worktree build 全 EXIT 0、diff 干净

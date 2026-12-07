@@ -1,6 +1,6 @@
 # 04 · 落点判断：消费侧 vs 基础能力侧 vs 组合根 vs 删
 
-> 来源：`special-case-layer-cutover-implementation.md` P1/P2/P4、`composition-root-and-capability-placement.md`、`cloud-agent-teardown-placement.md`（2026-12-07）。回答用户最常问的问题：**app 里的东西，到底拆到哪去？**
+> 来源：`special-case-layer-cutover-implementation.md` P1/P2/P4、`composition-root-and-capability-placement.md`、`cloud-agent-teardown-placement.md`（2026-12-07）。回答用户最常问的问题：**app 里的东西，到底拆到哪去？** 路径示例来自取证项目，按目标生态重述。
 
 ## 核心判别：能力记住消费者 = 越界
 
