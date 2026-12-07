@@ -28,6 +28,7 @@
 | `references/04-placement.md` | 四去向判断标准、决策顺序、反模式清单 |
 | `references/05-prerequisites-and-iteration.md` | 前置合同 F1–F6、软硬门禁、技术债登记、窄测试 |
 | `references/06-write-set-and-parallel.md` | worktree 隔离、写域矩阵、契约先行、合并拓扑序 |
+| `references/07-bulk-migration.md` | 大包掏空：编译器预言机、机械搬运、四阶段顺序、四条机械规则、依赖面棘轮、反模式 |
 | `scripts/decide_split.py` | D/S/M + C/J/D/S 可复算判据计算器 |
 | `assets/refactor-ledger-template.md` | 波次台账 + 技术债登记模板 |
 

@@ -108,6 +108,22 @@ func (s *scanner) capabilityFindings(src *source) []Finding {
 
 实证：基础能力线把接线塞进 app（30 文件 / +485 行）撞上棘轮，`TestAppShrinkBaselineMatchesHEAD` 新增 24 条失败，登记为债务 `D-ARCH-1`。正确解法是把接线移到 `cmd/server` 或对应域包。**这是架构硬门禁，不能靠登记债务绕过**——软债务机制只适用于软门禁。
 
+### 棘轮盲区：体积在缩 ≠ 边界在收
+
+`app_shrink.go` 只冻结**行数**和**导出声明数**——它防增长，但**不防依赖面扩张**。一个文件可以一边删代码一边新增对一个新域包的 import，体积门禁全绿，边界其实在变宽。
+
+补法：用同款语法（与 `package_roles.go`、`baseline.json` 一套）登记 `internal/app` 的 **internal 依赖集合**，只许减不许增：
+
+```text
+app_internal_imports_baseline.json
+{
+  "<app 文件>": ["internal/model", "internal/repository", "internal/task", ...]
+}
+# 新增 import → 失败；减少 → stale_baseline 强制下调
+```
+
+这条才是真正对准"掏空 app"目标的尺子。详见 `07-bulk-migration.md` §6。
+
 ## 七、脚本报表 vs 守卫门禁
 
 守卫是 pass/fail，不适合盘点。另加一个**只读审计命令**调用同一个架构包，输出 CSV/JSON 报表（能力、符号、文件、行号、是否已入 baseline）：

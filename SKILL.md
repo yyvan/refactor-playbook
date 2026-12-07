@@ -1,6 +1,6 @@
 ---
 name: refactor-playbook
-description: 大型代码库模块化重构的作战手册——决定"要不要拆、拆成什么、落在哪、怎么守住、怎么在并行迭代中不打架"。当用户提出拆包/抽包/立门面/拆空组合根(app)、模块边界与依赖方向、包粒度、消费侧还是基础能力侧、能力消费守卫与打洞、baseline/棘轮门禁、多 agent 并行施工的写集冲突、快速迭代期技术债登记等重构决策时，使用本 skill。触发词：拆包、抽包、模块拆分、门面、facade、组合根、composition root、拆空 app、能力下沉、依赖方向、包粒度、架构守卫、打洞、baseline、棘轮、app-shrink、worktree 并行、写集冲突、技术债登记、局部最优、窄测试。
+description: 大型代码库模块化重构的作战手册——决定"要不要拆、拆成什么、落在哪、怎么守住、怎么在并行迭代中不打架"。当用户提出拆包/抽包/立门面/拆空组合根(app)、模块边界与依赖方向、包粒度、消费侧还是基础能力侧、能力消费守卫与打洞、baseline/棘轮门禁、多 agent 并行施工的写集冲突、快速迭代期技术债登记、大包掏空/机械搬运等重构决策时，使用本 skill。触发词：拆包、抽包、模块拆分、门面、facade、组合根、composition root、拆空 app、掏空 app、能力下沉、依赖方向、包粒度、架构守卫、打洞、baseline、棘轮、app-shrink、依赖面棘轮、worktree 并行、写集冲突、技术债登记、局部最优、窄测试、编译器预言机、机械搬运、service 别名、域包迁移。
 agent_created: true
 ---
 
@@ -19,6 +19,8 @@ agent_created: true
 
 核心立场：**先判据后动手，先合同后拆包，先门面后迁移，边界靠守卫不靠文档，快速迭代靠登记债务而非临时局部最优。**
 
+一个特定场景的补充立场（见 `references/07`）：**已经决定拆空一个大包之后，用高频小步机械搬运 + 编译器收敛，而不是先设计完整目标架构再动手**——但组合根必须保持唯一，掏空 app ≠ 取消组合根。
+
 ## When to Use
 
 | 场景 | 入口 |
@@ -28,6 +30,8 @@ agent_created: true
 | 设计门面 / 收口 SDK / 消除直连 | `references/03-facade-and-guard.md` |
 | 建/改架构守卫、baseline、棘轮、eslint 约束 | `references/03-facade-and-guard.md` |
 | 规划拆空 app / 组合根 / 分层依赖 | `references/01-philosophy.md` + `references/05-prerequisites-and-iteration.md` |
+| **大包掏空 / 机械搬运 / 编译器收敛 / 迁移顺序** | `references/07-bulk-migration.md` |
+| **依赖面棘轮 / 防止"边删代码边加 import"** | `references/07-bulk-migration.md` §6 + `references/03-facade-and-guard.md` |
 | 多 agent 并行施工、worktree 编排、合并顺序 | `references/06-write-set-and-parallel.md` |
 | 决定是否跑全量测试、技术债怎么记 | `references/05-prerequisites-and-iteration.md` |
 
@@ -63,13 +67,14 @@ agent_created: true
   → 并行用隔离 worktree + 文件级零写集重叠；契约/DTO 先串行立
 ```
 
-## 五条铁律（违反即停）
+## 六条铁律（违反即停）
 
 1. **拆包不是搬家**：拆完门面仍带"谁在用"语义 = 假收口。转型 = 可复用的单调能力。
 2. **不设第三类中间层**：只有基础功能包（不记消费者）+ 业务领域包（持状态机）。特例层按 D/S/M 判别，多数应拆解归位。
 3. **边界靠守卫，不靠文档**：文档里的约定会被绕过。用 architecture AST / capability registry / baseline / eslint，让"越界"在 PR 上失败。
 4. **快速迭代 ≠ 跑全量兜底**：窄检查过 + 硬门禁不放行 + 软门禁登记技术债。宁可留带 ID 的债务，也不做临时局部最优去"撞绿"。
 5. **合并顺序由依赖与写集决定**：契约/DTO 先串行立，再按文件级零重叠切并行波次；共享文件只归调度方。
+6. **掏空大包 ≠ 取消组合根**：组合根唯一（装配集中、替身可注入）；大包用小步机械搬运 + 编译器收敛搬空，但别拆掉唯一的装配点，也别在原地建 `app2`/子包。
 
 ## 核心原则速查（P0–P7，详见 references/01）
 
@@ -94,6 +99,7 @@ agent_created: true
 | `references/04-placement.md` | 四去向判断标准（消费侧 vs 基础能力侧 vs 组合根 vs 删）+ 反模式 | 决定每段代码落点时 |
 | `references/05-prerequisites-and-iteration.md` | 前置合同 F1–F6、前置到什么程度、0→1 与软硬门禁、技术债登记、窄测试 | 排施工顺序、决定是否跑全量、登记债务时 |
 | `references/06-write-set-and-parallel.md` | worktree 隔离、写集矩阵、契约先行、波次合并顺序、红灯对照 | 多 agent 并行施工时 |
+| `references/07-bulk-migration.md` | 大包掏空：Go 包可见性根因、编译器预言机、机械搬运、四阶段迁移顺序、四条机械规则、依赖面棘轮、三个反模式 | 拆空大包 / 批量搬运 / 定迁移顺序时 |
 | `scripts/decide_split.py` | D/S/M + C/J/D/S 可复算判据计算器 | 需要把判据算成结论时直接运行 |
 | `assets/refactor-ledger-template.md` | 技术债登记表 + 波次报告模板 | 施工期登记债务、写每波报告时 |
 
